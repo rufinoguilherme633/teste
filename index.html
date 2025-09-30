@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>teste</h1>
+
+       <video src="" id="webcan"></video>
+
+    <span id="msg"></span>
+    
+
+    <script src="../js/qr-scanner.min.js"></script>
+    <script type="module" src="../js/qr-scanner-worker.min.js"></script>
+
+    <script>
+
+        const videoElem = document.getElementById("webcan")
+        const msg = document.getElementById("msg")
+        const scanner = new QrScanner(
+            videoElem,
+            result => console.log('decoded qr code:', result)
+        )
+        
+        console.log(scanner)
+scanner.start().catch(error => {
+console.log(error)
+            msg.textContent = "nenhuma camera encontrada"
+})
+       
+            
+        
+        
+        
+    </script>
+
+</body>
+</html>
